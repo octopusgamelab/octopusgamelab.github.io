@@ -58,6 +58,7 @@
               <a href="#installation">1.2. Installation</a>
               <a href="#quickstart">1.3. Quickstart</a>
               <a href="#requirements">1.4. Requirements</a>
+              <a href="#demo-scenes">1.5. Demo Scenes</a>
             </div>
           </div>
         </div>
@@ -109,7 +110,8 @@
           <div class="documentation-nav-panel">
             <div class="documentation-nav-links">
               <a href="#sprite-shading">4.1. Shading</a>
-              <a href="#sprite-notes">4.2. Notes</a>
+              <a href="#sprite-ui">4.2. UI</a>
+              <a href="#sprite-notes">4.3. Notes</a>
             </div>
           </div>
         </div>
@@ -305,7 +307,7 @@
                 </tr>
                 <tr>
                   <td><a href="#sprite-shader">Sprite</a></td>
-                  <td>2D sprites.</td>
+                  <td>2D sprites and UI images.</td>
                 </tr>
                 <tr>
                   <td><a href="#skybox-shader">Skybox</a></td>
@@ -324,11 +326,12 @@
               <a href="https://assetstore.unity.com/packages/slug/414162" target="_blank" rel="noopener noreferrer">Unity Asset Store</a>.
               The package files are added under:
             </p>
-            <pre><code class="language-text">Assets/Octopus Game Lab/Gradient Map Shader</code></pre>
+            <pre><code class="language-text">Assets/Octopus Game Lab/Gradient Map Shader
+Assets/Octopus Game Lab/Rich Gradient</code></pre>
             <p>
               <a href="../RichGradient/">Rich Gradient</a> is included in the
-              package. It is the gradient type the materials use, with up to 32
-              color keys. No Renderer Feature is needed. Some features need a URP
+              package and required by the shaders. You don't need to get it
+              separately. No Renderer Feature is needed. Some features need a URP
               setting, see <a href="#project-settings">Project Settings</a>.
             </p>
             <h2 id="quickstart">1.3. Quickstart</h2>
@@ -381,6 +384,21 @@
               See <a href="#technical-details">Technical Details</a> for tested
               versions and supported URP features.
             </p>
+            <h2 id="demo-scenes">1.5. Demo Scenes</h2>
+            <p>Open a scene from this folder:</p>
+            <pre><code class="language-text">Assets/Octopus Game Lab/Gradient Map Shader/Samples/Scenes</code></pre>
+            <ul>
+              <li><code>Scene1-CandyIslands</code>, <code>Scene2-FrozenCastle</code> and <code>Scene3-Volcano</code>: 3D scenes with the Basic, Water and Skybox shaders.</li>
+              <li><code>Scene4-2D</code>: The Sprite shader on UI images.</li>
+            </ul>
+            <p>
+              The models are ready to use as prefabs in
+              <code>Samples/Prefabs</code>.
+            </p>
+            <blockquote>
+              Turn on <strong>Depth Texture</strong> on the URP Asset to see the
+              water correctly.
+            </blockquote>
             </div>
           </div>
         </section>
@@ -832,7 +850,7 @@
           <div class="documentation-main-panel">
             <div class="documentation-main-body">
             <p>
-              The Sprite shader recolors 2D sprites with a gradient. Assign the material to a <strong>Sprite Renderer</strong>.
+              The Sprite shader recolors 2D sprites and UI images with a gradient. Assign the material to a <strong>Sprite Renderer</strong> or a UI <strong>Image</strong>.
             </p>
             <h2 id="sprite-shading">4.1. Shading</h2>
             <p>
@@ -854,7 +872,17 @@
               A black and white sprite is recommended. Only the red channel is
               used. See <a href="#grayscale-image">Grayscale Image</a>.
             </blockquote>
-            <h2 id="sprite-notes">4.2. Notes</h2>
+            <h2 id="sprite-ui">4.2. UI</h2>
+            <p>
+              Assign the material to the <strong>Material</strong> field of an
+              <strong>Image</strong>. The Image's Color and Canvas Group alpha work
+              as usual. See <code>Scene4-2D</code> in the
+              <a href="#demo-scenes">demo scenes</a> for an example.
+            </p>
+            <blockquote>
+              Mask and Rect Mask 2D don't clip images that use this shader.
+            </blockquote>
+            <h2 id="sprite-notes">4.3. Notes</h2>
             <ul>
               <li>Works with the 2D Renderer and the regular URP renderers.</li>
               <li>Sprite flipping, Sprite Masks, Sorting Groups and 2D Animation (skinned sprites) work.</li>
@@ -1038,10 +1066,15 @@
                   <td>6000.3 (LTS)</td>
                   <td>17.3</td>
                 </tr>
+                <tr>
+                  <td>6000.7 (LTS)</td>
+                  <td>17.7</td>
+                </tr>
               </tbody>
             </table>
             <p>
               Tested in the Editor on macOS, and in builds on iOS and Android.
+              6000.7 was tested in the Editor only.
             </p>
             <h2 id="rendering-features">7.6. Rendering Features</h2>
             <table>
@@ -1164,7 +1197,7 @@
               <li><strong>Motion Vectors.</strong> Moving objects can leave trails with TAA, Motion Blur and STP.</li>
               <li><strong>DBuffer Decals.</strong> The decal color would replace the gradient colors. Use Screen Space decals.</li>
               <li><strong>Reflection Probes</strong> and <strong>Realtime GI</strong>.</li>
-              <li><strong>Particles, Terrain and UI.</strong> These need their own shaders.</li>
+              <li><strong>Particles and Terrain.</strong> These need their own shaders.</li>
             </ul>
             </div>
           </div>
