@@ -496,6 +496,10 @@
   margin: 12px 0;
 }
 
+.documentation-figure-row--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .documentation-gallery {
   --documentation-gallery-height: clamp(300px, 34vh, 420px);
   position: relative;
@@ -640,6 +644,10 @@
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+}
+
+.documentation-figure--small {
+  max-width: 480px;
 }
 
 .documentation-figure img {
@@ -834,6 +842,14 @@ body.lightbox-open {
   text-align: center;
   color: var(--color-text);
   opacity: 1;
+}
+
+.documentation-faq-question {
+  margin-bottom: 0.25rem;
+}
+
+.documentation-faq-answer {
+  margin-top: 0;
 }
 
 @media (max-width: 960px) {

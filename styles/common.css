@@ -29,7 +29,11 @@
   );
   --color-on-gradient: #ffffff;
   --color-transparent: #ffffff00;
-  --color-lightbox-background: rgba(32, 32, 42, 0.92);
+  --color-lightbox-background: color-mix(
+    in srgb,
+    var(--color-surface-dark) 92%,
+    transparent
+  );
   --color-lightbox-button-hover: #ffffff;
   --color-lightbox-icon: #ffffff;
   --color-code-muted: #6b7280;
