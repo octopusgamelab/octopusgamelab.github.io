@@ -125,7 +125,7 @@
       <div class="documentation-masthead">
         <p class="documentation-product">
           <span class="documentation-product-name">Rich Gradient</span>
-          <span class="documentation-version">v1.0.0</span>
+          <span class="documentation-version">v1.1.0</span>
         </p>
         <a
           class="button-medium"
@@ -212,7 +212,7 @@ public class GradientUser : MonoBehaviour
             </figure>
             <h2 id="requirements">1.4. Requirements</h2>
             <ul>
-              <li>Unity 2022.3 or newer (tested in 2022.3, 2023.2, and 6000.0)</li>
+              <li>Unity 2022.3 or newer (tested in 2022.3, 2023.2, 6.0, 6.3, and 6.7)</li>
               <li>No other package dependencies</li>
               <li>No render-pipeline dependency — tested in the Built-in and Universal Render Pipelines</li>
               <li>Works in both Linear and Gamma color space projects</li>
@@ -239,6 +239,8 @@ public class GradientUser : MonoBehaviour
               <li>Drag a key to move it.</li>
               <li>Drag a key away from its row to remove it.</li>
               <li>Press Delete or Backspace to remove the selected key.</li>
+              <li>Double-click a color key to open the color picker, or use the eyedropper to pick a color from the screen.</li>
+              <li>Place two keys at the same location to create a hard color stop.</li>
               <li>One color key and one alpha key always remain, and each row holds at most 32 keys.</li>
               <li>Alpha is edited with its own slider — the color field does not edit alpha.</li>
             </ul>
@@ -275,8 +277,8 @@ public class GradientUser : MonoBehaviour
                 </tr>
                 <tr>
                   <td><code>Fixed</code></td>
-                  <td>Holds each key until the next key</td>
-                  <td>Holds each key until the next key</td>
+                  <td>Each key fills the range before it</td>
+                  <td>Each key fills the range before it</td>
                 </tr>
                 <tr>
                   <td><code>PerceptualBlend</code></td>
@@ -287,7 +289,8 @@ public class GradientUser : MonoBehaviour
             </table>
             <p>
               Perceptual blending keeps transitions between saturated colors more
-              even than RGB blending.
+              even than RGB blending. All modes give the same colors as Unity's
+              <code>Gradient</code>.
             </p>
             <pre><code class="language-csharp">_gradient.Mode = RichGradientMode.PerceptualBlend;</code></pre>
             <figure class="documentation-figure">
@@ -445,8 +448,6 @@ private void UpdateTexture()
             </blockquote>
             <p class="documentation-faq-answer">
               Not currently — the editor color field does not support HDR colors.
-              It also does not support the eyedropper, since Unity's editor API
-              does not expose that tool to custom color fields.
             </p>
             <blockquote class="documentation-faq-question">
               Does Rich Gradient depend on URP or HDRP?
@@ -463,7 +464,6 @@ private void UpdateTexture()
               </li>
               <li>Keys beyond 32 are discarded without a warning.</li>
               <li>The editor color field does not support HDR colors.</li>
-              <li>The eyedropper is not available either, since Unity's editor API does not expose that tool to custom color fields.</li>
             </ul>
             <h2 id="changelog">4.3. Changelog</h2>
             <p>
