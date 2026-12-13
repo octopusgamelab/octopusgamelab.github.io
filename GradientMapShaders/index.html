@@ -55,9 +55,9 @@
           <div class="documentation-nav-panel">
             <div class="documentation-nav-links">
               <a href="#overview">1.1. Overview</a>
-              <a href="#installation">1.2. Installation</a>
-              <a href="#quickstart">1.3. Quickstart</a>
-              <a href="#requirements">1.4. Requirements</a>
+              <a href="#requirements">1.2. Requirements</a>
+              <a href="#installation">1.3. Installation</a>
+              <a href="#quickstart">1.4. Quickstart</a>
               <a href="#demo-scenes">1.5. Demo Scenes</a>
             </div>
           </div>
@@ -145,11 +145,12 @@
               <a href="#how-it-works">7.1. How It Works</a>
               <a href="#lighting">7.2. Lighting</a>
               <a href="#baked-lighting">7.3. Baked Lighting</a>
-              <a href="#performance">7.4. Performance Tips</a>
-              <a href="#tested-versions">7.5. Tested Versions</a>
-              <a href="#rendering-features">7.6. Rendering Features</a>
-              <a href="#project-settings">7.7. Project Settings</a>
-              <a href="#not-supported">7.8. Not Supported</a>
+              <a href="#material-variants">7.4. Material Variants</a>
+              <a href="#performance">7.5. Performance Tips</a>
+              <a href="#tested-versions">7.6. Tested Versions</a>
+              <a href="#rendering-features">7.7. Rendering Features</a>
+              <a href="#project-settings">7.8. Project Settings</a>
+              <a href="#not-supported">7.9. Not Supported</a>
             </div>
           </div>
         </div>
@@ -320,7 +321,17 @@
               what you use. Continue with <a href="#installation">Installation</a>
               or jump straight to <a href="#quickstart">Quickstart</a>.
             </p>
-            <h2 id="installation">1.2. Installation</h2>
+            <h2 id="requirements">1.2. Requirements</h2>
+            <ul>
+              <li>Unity 2022.3 or newer</li>
+              <li>Universal Render Pipeline (URP) 14 or newer</li>
+              <li>Works in both Linear and Gamma color space projects</li>
+            </ul>
+            <p>
+              See <a href="#technical-details">Technical Details</a> for tested
+              versions and supported URP features.
+            </p>
+            <h2 id="installation">1.3. Installation</h2>
             <p>
               Import Gradient Map Shaders from the
               <a href="https://assetstore.unity.com/packages/slug/414162" target="_blank" rel="noopener noreferrer">Unity Asset Store</a>.
@@ -334,7 +345,7 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
               separately. No Renderer Feature is needed. Some features need a URP
               setting, see <a href="#project-settings">Project Settings</a>.
             </p>
-            <h2 id="quickstart">1.3. Quickstart</h2>
+            <h2 id="quickstart">1.4. Quickstart</h2>
             <ol>
               <li>Create a material: <strong>Assets → Create → Material</strong>.</li>
               <li>Set its shader to <strong>Octopus Game Lab → Gradient Map Shaders → Basic</strong>.</li>
@@ -374,16 +385,6 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
                 The same object with two different gradients.
               </figcaption>
             </figure>
-            <h2 id="requirements">1.4. Requirements</h2>
-            <ul>
-              <li>Unity 2022.3 or newer</li>
-              <li>Universal Render Pipeline (URP) 14 or newer</li>
-              <li>Works in both Linear and Gamma color space projects</li>
-            </ul>
-            <p>
-              See <a href="#technical-details">Technical Details</a> for tested
-              versions and supported URP features.
-            </p>
             <h2 id="demo-scenes">1.5. Demo Scenes</h2>
             <p>Open a scene from this folder:</p>
             <pre><code class="language-text">Assets/Octopus Game Lab/Gradient Map Shaders/Samples/Scenes</code></pre>
@@ -630,7 +631,7 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
             <ul>
               <li><strong>Color:</strong> The fill color.</li>
               <li><strong>Range:</strong> The fill color fades in between the two values. 0 is the side the Direction points to, 1 is the opposite side.</li>
-              <li><strong>Direction:</strong> Direction of the fill in the world. Pitch sets its height, Yaw turns it around.</li>
+              <li><strong>Direction:</strong> Direction of the fill in the world. Pitch sets its height, Yaw turns it around. The fill is strongest on the side opposite to the Direction. For snow on top, set Pitch to -90.</li>
             </ul>
             <div class="documentation-figure-row">
               <figure class="documentation-figure">
@@ -754,7 +755,7 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
             </figure>
             <h2 id="water-shading">3.1. Shading</h2>
             <ul>
-              <li><strong>Gradient:</strong> Colors of the water.</li>
+              <li><strong>Gradient:</strong> Colors of the water. To see through the water, lower the alpha of the gradient.</li>
               <li><strong>Depth Size:</strong> How deep the gradient spreads, in meters.</li>
               <li><strong>Depth Strength:</strong> Brightness of shallow areas. 0 = the whole surface uses the dark end, 1 = full gradient.</li>
             </ul>
@@ -1026,7 +1027,17 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
               <li>Bounced light takes the average color of the gradient.</li>
               <li>Moving objects get baked light from light probes.</li>
             </ul>
-            <h2 id="performance">7.4. Performance Tips</h2>
+            <h2 id="material-variants">7.4. Material Variants</h2>
+            <p>
+              Material Variants work with all four shaders. A variant uses its
+              parent's gradient, so its <strong>Gradient</strong> field is grayed
+              out.
+            </p>
+            <ul>
+              <li><strong>Override:</strong> Gives the variant its own gradient. The parent does not change.</li>
+              <li><strong>Revert:</strong> Removes the variant's gradient and uses the parent's again.</li>
+            </ul>
+            <h2 id="performance">7.5. Performance Tips</h2>
             <p>
               With the default settings, the Basic shader costs about the same as
               URP's Lit and Simple Lit shaders on mobile.
@@ -1038,7 +1049,7 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
               <li>Specular costs more with many lights. Use it only where needed.</li>
             </ul>
 
-            <h2 id="tested-versions">7.5. Tested Versions</h2>
+            <h2 id="tested-versions">7.6. Tested Versions</h2>
             <table>
               <thead>
                 <tr>
@@ -1056,24 +1067,24 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
                   <td>16</td>
                 </tr>
                 <tr>
-                  <td>6000.0</td>
+                  <td>6.0</td>
                   <td>17.0</td>
                 </tr>
                 <tr>
-                  <td>6000.3 (LTS)</td>
+                  <td>6.3 (LTS)</td>
                   <td>17.3</td>
                 </tr>
                 <tr>
-                  <td>6000.7 (LTS)</td>
+                  <td>6.7 (LTS)</td>
                   <td>17.7</td>
                 </tr>
               </tbody>
             </table>
             <p>
               Tested in the Editor on macOS, and in builds on iOS and Android.
-              6000.7 was tested in the Editor only.
+              6.7 was tested in the Editor only.
             </p>
-            <h2 id="rendering-features">7.6. Rendering Features</h2>
+            <h2 id="rendering-features">7.7. Rendering Features</h2>
             <table>
               <thead>
                 <tr>
@@ -1148,7 +1159,7 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
                 </tr>
               </tbody>
             </table>
-            <h2 id="project-settings">7.7. Project Settings</h2>
+            <h2 id="project-settings">7.8. Project Settings</h2>
             <p>
               The package never changes your project settings. Some features need
               a setting enabled by you:
@@ -1187,7 +1198,7 @@ Assets/Octopus Game Lab/Rich Gradient</code></pre>
                 </tr>
               </tbody>
             </table>
-            <h2 id="not-supported">7.8. Not Supported</h2>
+            <h2 id="not-supported">7.9. Not Supported</h2>
             <ul>
               <li><strong>Built-in Render Pipeline and HDRP.</strong> The package is made for URP only.</li>
               <li><strong>Entities Graphics (DOTS).</strong> Objects are not visible. With GPU Resident Drawer, objects are drawn the regular way.</li>
