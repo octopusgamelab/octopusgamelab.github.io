@@ -28,13 +28,10 @@
           Got a question about one of our tools?<br>
           Questions, feedback, or support.</p>
         <a class="button-medium" href="mailto:octopusgamelab@gmail.com">
-          <span class="button-label">
-            <i class="fa-solid fa-envelope button-medium-icon" aria-hidden="true"></i>
-            octopusgamelab@gmail.com
-          </span>
+          <i class="fa-solid fa-envelope button-medium-icon" aria-hidden="true"></i>
+          octopusgamelab@gmail.com
         </a>
       </section>
-      <hr class="home-divider" />
       <div class="home-products">
         <section class="home-section" aria-labelledby="home-rich-gradient-title">
           <h2 id="home-rich-gradient-title" class="home-section-title">
@@ -44,7 +41,8 @@
             A serializable gradient with up to 32 color and alpha keys — four times Unity's built-in limit.
           </p>
           <a class="button-medium" href="./RichGradient/">
-            <span class="button-label">Documentation</span>
+            Documentation
+            <svg class="button-arrow" viewBox="0 0 16 14" aria-hidden="true"><path d="M0 7h13M7.5 1.5 13 7l-5.5 5.5" /></svg>
           </a>
         </section>
         <section class="home-section" aria-labelledby="home-gradient-map-title">
@@ -55,7 +53,8 @@
             A set of stylized URP shaders that use Rich Gradient to remap colors through a gradient ramp.
           </p>
           <a class="button-medium" href="./GradientMapShaders/">
-            <span class="button-label">Documentation</span>
+            Documentation
+            <svg class="button-arrow" viewBox="0 0 16 14" aria-hidden="true"><path d="M0 7h13M7.5 1.5 13 7l-5.5 5.5" /></svg>
           </a>
         </section>
       </div>
@@ -66,10 +65,14 @@
       aria-pressed="false"
       aria-label="Switch to dark mode"
     >
-      <i
-        class="fa-solid fa-moon home-theme-toggle-icon"
-        aria-hidden="true"
-      ></i>
+      <span class="home-theme-toggle-coin" aria-hidden="true">
+        <span class="home-theme-toggle-face home-theme-toggle-face--light">
+          <i class="fa-solid fa-moon"></i>
+        </span>
+        <span class="home-theme-toggle-face home-theme-toggle-face--dark">
+          <i class="fa-solid fa-sun"></i>
+        </span>
+      </span>
     </button>
   </body>
 </html>

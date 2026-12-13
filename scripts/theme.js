@@ -20,16 +20,10 @@
         "aria-label",
         isDark ? "Switch to light mode" : "Switch to dark mode"
       );
-      const icon = button.querySelector(
-        ".documentation-theme-toggle-icon, .home-theme-toggle-icon"
-      );
+      const icon = button.querySelector(".documentation-theme-toggle-icon");
       if (icon) {
-        const iconClass = icon.className.includes("home-theme-toggle-icon")
-          ? "home-theme-toggle-icon"
-          : "documentation-theme-toggle-icon";
-        icon.className = isDark
-          ? `fa-solid fa-sun ${iconClass}`
-          : `fa-solid fa-moon ${iconClass}`;
+        icon.classList.toggle("fa-sun", isDark);
+        icon.classList.toggle("fa-moon", !isDark);
       }
       const label = button.querySelector(
         ".documentation-theme-toggle-label, .home-theme-toggle-label"
