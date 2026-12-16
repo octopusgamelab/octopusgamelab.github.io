@@ -472,6 +472,14 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
+.documentation-figure-row--four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.documentation-figure-row--one-three {
+  grid-template-columns: 1fr 3fr;
+}
+
 .documentation-gallery {
   --documentation-gallery-height: clamp(300px, 34vh, 420px);
   position: relative;
@@ -620,7 +628,9 @@
 }
 
 .documentation-figure--small {
+  width: 100%;
   max-width: 480px;
+  margin-inline: auto;
 }
 
 .documentation-figure img {
