@@ -319,6 +319,10 @@
   object-fit: contain;
 }
 
+.documentation-hero-logo--large {
+  height: 224px;
+}
+
 .documentation-masthead,
 .documentation-content {
   width: 100%;
@@ -690,6 +694,10 @@
   touch-action: none;
 }
 
+.image-lightbox.is-click-zoomable:not(.is-zoomed) .image-lightbox-image {
+  cursor: zoom-in;
+}
+
 .image-lightbox-close {
   position: absolute;
   top: 16px;
@@ -1015,6 +1023,10 @@ body.lightbox-open {
   .documentation-hero-logo {
     height: 130px;
     max-width: calc(100% - 32px);
+  }
+
+  .documentation-hero-logo--large {
+    height: 146px;
   }
 
   .documentation-masthead,

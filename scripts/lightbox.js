@@ -6,6 +6,7 @@
   const MAX_SCALE = 4;
   const TAP_MOVE_THRESHOLD = 8;
   const DOUBLE_TAP_MS = 280;
+  const CLICK_ZOOM_FACTOR = 1.5;
 
   const lightbox = document.createElement("div");
   lightbox.className = "image-lightbox";
@@ -61,6 +62,37 @@
   let pointerDownTarget = null;
   let galleryImages = [];
   let galleryIndex = -1;
+  let currentSource = null;
+  let clickZoomScale = 1;
+
+  /* Tall images can end up smaller here than on the page; those zoom in with a single click. */
+  function updateClickZoom() {
+    const fittedWidth = image.offsetWidth;
+    const pageWidth = currentSource ? currentSource.offsetWidth : 0;
+
+    clickZoomScale = 1;
+    if (fittedWidth > 0 && pageWidth > fittedWidth * 1.05) {
+      const zoomedWidth = Math.min(
+        pageWidth * CLICK_ZOOM_FACTOR,
+        image.naturalWidth,
+        window.innerWidth,
+      );
+      clickZoomScale = Math.max(pageWidth, zoomedWidth) / fittedWidth;
+    }
+    lightbox.classList.toggle("is-click-zoomable", clickZoomScale > 1);
+  }
+
+  function maxScale() {
+    return Math.max(MAX_SCALE, clickZoomScale);
+  }
+
+  function zoomAt(nextScale, clientX, clientY) {
+    scale = nextScale;
+    panX = (window.innerWidth / 2 - clientX) * (scale - 1);
+    panY = (window.innerHeight / 2 - clientY) * (scale - 1);
+    clampPan();
+    applyTransform(true);
+  }
 
   function applyTransform(withTransition = false) {
     image.style.transition = withTransition ? "transform 0.2s ease" : "none";
@@ -82,11 +114,9 @@
       return;
     }
 
-    const rect = image.getBoundingClientRect();
-    const baseWidth = rect.width / scale;
-    const baseHeight = rect.height / scale;
-    const maxX = Math.max(0, (baseWidth * scale - window.innerWidth) / 2);
-    const maxY = Math.max(0, (baseHeight * scale - window.innerHeight) / 2);
+    /* Layout size, so it stays correct before and during the zoom transition. */
+    const maxX = Math.max(0, (image.offsetWidth * scale - window.innerWidth) / 2);
+    const maxY = Math.max(0, (image.offsetHeight * scale - window.innerHeight) / 2);
     panX = Math.min(maxX, Math.max(-maxX, panX));
     panY = Math.min(maxY, Math.max(-maxY, panY));
   }
@@ -119,6 +149,9 @@
   }
 
   function showImage(source) {
+    currentSource = source;
+    clickZoomScale = 1;
+    lightbox.classList.remove("is-click-zoomable");
     image.src = source.currentSrc || source.src;
     image.alt = source.alt || "";
     resetTransform();
@@ -178,6 +211,9 @@
       (galleryIndex + delta + galleryImages.length) % galleryImages.length;
     showImage(galleryImages[galleryIndex]);
   }
+
+  image.addEventListener("load", updateClickZoom);
+  window.addEventListener("resize", updateClickZoom);
 
   content.addEventListener("click", (event) => {
     const target = event.target;
@@ -270,7 +306,7 @@
       const [a, b] = [...pointers.values()];
       const nextDistance = distance(a, b) || 1;
       const nextScale = Math.min(
-        MAX_SCALE,
+        maxScale(),
         Math.max(MIN_SCALE, pinchStartScale * (nextDistance / pinchStartDistance)),
       );
       const mid = midpoint(a, b);
@@ -339,20 +375,23 @@
 
       if (isDoubleTap && tapTarget === image) {
         lastTapTime = 0;
+        /* The first tap already toggled the zoom. */
+        if (clickZoomScale > 1) return;
         if (scale > 1) {
           resetTransform(true);
         } else {
-          scale = 2.5;
-          panX = (window.innerWidth / 2 - event.clientX) * (scale - 1);
-          panY = (window.innerHeight / 2 - event.clientY) * (scale - 1);
-          clampPan();
-          applyTransform(true);
+          zoomAt(2.5, event.clientX, event.clientY);
         }
         return;
       }
 
       if (scale > 1 && tapTarget === image) {
         resetTransform(true);
+        return;
+      }
+
+      if (clickZoomScale > 1 && tapTarget === image) {
+        zoomAt(clickZoomScale, event.clientX, event.clientY);
         return;
       }
 
@@ -372,7 +411,7 @@
       event.preventDefault();
 
       const delta = event.deltaY > 0 ? 0.9 : 1.1;
-      const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * delta));
+      const nextScale = Math.min(maxScale(), Math.max(MIN_SCALE, scale * delta));
       const ratio = nextScale / scale;
       const cx = event.clientX - window.innerWidth / 2;
       const cy = event.clientY - window.innerHeight / 2;
