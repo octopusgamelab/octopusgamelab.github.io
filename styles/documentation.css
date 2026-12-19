@@ -750,14 +750,20 @@
   height: 100%;
   border-radius: var(--radius-hover-band);
   background-color: var(--color-lightbox-button-hover);
+  /* Hidden at rest: browsers can drop the button's clip after a zoom and show the parked band. */
+  visibility: hidden;
   transform: translateX(-100%);
-  transition: transform 0.15s;
+  transition:
+    transform 0.15s,
+    visibility 0.15s;
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 961px) {
   .image-lightbox-close:hover::after,
   .image-lightbox-nav:hover::after {
     transform: translateX(0);
+    /* Not "visible", which would show through a hidden button. */
+    visibility: inherit;
   }
 
   .image-lightbox-close:hover::before,
