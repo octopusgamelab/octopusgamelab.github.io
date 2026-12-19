@@ -637,6 +637,10 @@
   margin-inline: auto;
 }
 
+.documentation-figure--inspector {
+  max-width: 400px;
+}
+
 .documentation-figure img {
   width: 100%;
   height: auto;
